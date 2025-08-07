@@ -1,6 +1,6 @@
 module MediumDecorator
   def image_url(version = :origin)
-    #　attachment = self.imageが省略されている
+    # attachment = self.imageが省略されている
     return nil if !image? || !attachment.attached? || attachment.metadata.blank?
 
     command = case version
