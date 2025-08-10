@@ -4,17 +4,26 @@ class Admin::Articles::PublishesController < ApplicationController
   before_action :set_article
 
   def update
-    @article.published_at = Time.current unless @article.published_at?
-    @article.state = :published
+    if !@article.published_at?
+      @article.published_at = Time.current
+      status = :published
+      message = '記事を公開しました'
+    elsif @article.published_at > Time.current
+      status = :publish_wait
+      message = '公開待ちにしました'
+    else
+      status = :published
+      message = '公開しました'
+    end
 
     if @article.valid?
       Article.transaction do
+        @article.state = status
         @article.body = @article.build_body(self)
         @article.save!
       end
 
-      flash[:notice] = '記事を公開しました'
-
+      flash[:notice] = message
       redirect_to edit_admin_article_path(@article.uuid)
     else
       flash.now[:alert] = 'エラーがあります。確認してください。'
