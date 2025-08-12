@@ -62,6 +62,9 @@ class Article < ApplicationRecord
   scope :viewable, -> { published.where('published_at < ?', Time.current) }
   scope :new_arrivals, -> { viewable.order(published_at: :desc) }
   scope :by_category, ->(category_id) { where(category_id: category_id) }
+  scope :by_tag, ->(tag_id) { joins(:tags).where(tags: { id: tag_id }) }
+  scope :by_author, ->(author_id) { where(author_id: author_id) }
+  scope :body_contain, ->(word) { joins(:sentences).where('sentences.body LIKE ?', "%#{word}%") }
   scope :title_contain, ->(word) { where('title LIKE ?', "%#{word}%") }
 
   def build_body(controller)
