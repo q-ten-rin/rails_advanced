@@ -7,7 +7,7 @@ class TagPolicy < TaxonomyPolicy
     user.admin? || user.editor?
   end
 
-  def destroy
+  def destroy?
     user.admin? || user.editor?
   end
 end
