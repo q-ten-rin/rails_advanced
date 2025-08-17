@@ -6,8 +6,9 @@
       = l(article.published_at? ? article.published_at.to_date : Time.current.to_date, format: '%Y年%-m月%-d日')
 
   - if article.eye_catch.attached?
-    section.eye_catch
-      = image_tag article.eye_catch_url(:lg), class: 'img-fluid'
+    - alignment_class = { 'left' => 'text-left', 'center' => 'text-center', 'right' => 'text-right' }[article.eyecatch_position]
+    section.eye_catch class=alignment_class
+      = image_tag article.eye_catch_url(:lg), class: 'img-fluid', width: article.eyecatch_width
 
   - if article.category.present?
     section.category

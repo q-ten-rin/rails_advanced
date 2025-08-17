@@ -34,12 +34,19 @@
             = image_tag @article.eye_catch_url(:thumb), class: 'img-thumbnail'
             br
             br
+          = f.input :eyecatch_width, placeholder: 100 
+          = f.radio_button :eyecatch_position, :left
+          = f.label :eyecatch_position_left, t("enums.article.eyecatch_position.left"), style: 'font-weight: normal;'
+          br
+          = f.radio_button :eyecatch_position, :center
+          = f.label :eyecatch_position_center, t("enums.article.eyecatch_position.center"), style: 'font-weight: normal;'
+          br
+          = f.radio_button :eyecatch_position, :right
+          = f.label :eyecatch_position_right, t("enums.article.eyecatch_position.right"), style: 'font-weight: normal;'
           = f.input :description, input_html: { class: 'js-autosize' }
           = f.input :author_id, as: :select2, collection: Author.pluck(:name, :id)
           = f.input :category_id, as: :select2, collection: Category.pluck(:name, :id)
           = f.input :tag_ids, as: :select2, collection: Tag.pluck(:name, :id), include_blank: false, input_html: { multiple: true }
-
-        .box-footer
           = f.button :submit, class: %w[btn btn-primary]
 
     .box.box-solid.box-info
