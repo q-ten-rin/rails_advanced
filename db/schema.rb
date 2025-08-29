@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_08_15_233930) do
+ActiveRecord::Schema[7.0].define(version: 2025_08_25_135039) do
   create_table "active_storage_attachments", charset: "utf8mb4", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -104,6 +104,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_08_15_233930) do
     t.index ["uuid"], name: "index_invitations_on_uuid", unique: true
   end
 
+  create_table "main_images", charset: "utf8mb4", force: :cascade do |t|
+    t.string "image_path"
+    t.bigint "site_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_main_images_on_site_id"
+  end
+
   create_table "media", charset: "utf8mb4", force: :cascade do |t|
     t.integer "media_type", default: 0, null: false
     t.string "name"
@@ -148,4 +156,5 @@ ActiveRecord::Schema[7.0].define(version: 2025_08_15_233930) do
   end
 
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "main_images", "sites"
 end
