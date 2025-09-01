@@ -27,3 +27,7 @@ set :output, "#{Rails.root}/log/cron.log"
 every 1.hours do
   rake 'change_state:change_published'
 end
+
+every 1.days, at: '9:00 am' do
+  runner "ArticleMailer.report_summary"
+end
